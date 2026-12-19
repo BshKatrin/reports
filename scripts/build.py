@@ -39,7 +39,7 @@ def main():
                     f'<span class="file-detail">{document["pages"]} pages / {document["bytes"] / 1_000_000:.2f} MB</span></li>'
                 )
             repository = first["source_repository"]
-            source_label = "Source (private repository)" if first["id"] == "wine" else "Source repository"
+            source_label = "Source (private repository)" if first.get("source_private", first["id"] == "wine") else "Source repository"
             year = f'<span>{escape(first["year"])}</span>' if first["year"] else ""
             cards.append(
                 f'<article><div class="project-meta">{year}<span>{escape(first["kind"].replace(" slides", "").replace(" report", ""))}</span></div>'
@@ -69,7 +69,7 @@ def main():
       <div class="intro"><h1>Reports &amp; presentations</h1><p>Research and university projects by Ekaterina Bogush and collaborators.</p></div>
       SECTIONS
     </main>
-    <footer>PDFs open directly in your browser. Original copies remain in their project repositories.</footer>
+    <footer>PDFs open directly in your browser. Project sources remain in their original repositories.</footer>
   </div>
 </body>
 </html>

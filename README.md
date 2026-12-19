@@ -4,7 +4,7 @@ Public copies of research reports and presentations by Ekaterina Bogush and coll
 
 The library is published at **https://reports.ekat.world/** using GitHub Pages.
 
-Original reports remain in their project repositories. The hosted PDFs are exact copies; `reports.json` records provenance, file sizes, page counts and SHA-256 checksums. Coauthors are credited on the index and inside each document. No new document license is implied by publication here.
+Project sources remain in their original repositories. The hosted PDFs are exact copies of supplied or archived documents; `reports.json` records provenance, file sizes, page counts and SHA-256 checksums. Coauthors are credited on the index and inside each document. No new document license is implied by publication here.
 
 ## Publishing
 
