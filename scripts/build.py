@@ -59,6 +59,8 @@ def main():
             '        <div class="projects">\n' + "\n".join(rows) + '\n        </div>\n      </section>'
         )
 
+    # Keep cached styles in sync with the markup across GitHub Pages deployments.
+    css_version = hashlib.sha256((DOCS / "assets/style.css").read_bytes()).hexdigest()[:12]
     html = '''<!doctype html>
 <html lang="en">
 <head>
@@ -76,7 +78,7 @@ def main():
       if (saved === "light" || saved === "dark") document.documentElement.style.colorScheme = saved;
     } catch { /* Storage may be disabled. */ }
   </script>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=CSS_VERSION">
 </head>
 <body>
   <a class="skip" href="#reports">Skip to reports</a>
@@ -127,7 +129,7 @@ SECTIONS
   </div>
 </body>
 </html>
-'''.replace("SECTIONS", "\n".join(sections))
+'''.replace("CSS_VERSION", css_version).replace("SECTIONS", "\n".join(sections))
     (DOCS / "index.html").write_text(html)
     print(f"Verified {len(reports)} exact PDF copies and built docs/index.html.")
 

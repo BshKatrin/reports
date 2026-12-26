@@ -12,13 +12,13 @@ The index groups projects by year, with undated work under “Earlier.” Select
 
 GitHub Pages publishes the `docs/` directory on the `main` branch. `docs/.nojekyll` enables direct static publishing, and `docs/CNAME` retains the custom domain.
 
-After adding or replacing a PDF, update its entry in `reports.json`, then run:
+After adding or replacing a PDF, update its entry in `reports.json`. Rebuild the index after changing the catalog or `docs/assets/style.css` so the stylesheet URL reflects its contents.
 
 ```sh
 python3 scripts/build.py
 ```
 
-Commit the updated PDF, metadata and generated index to `main`; GitHub Pages redeploys automatically. Preserve existing URLs when replacing an edition. Add a distinct filename if both editions need to remain available.
+Commit the changes and generated index to `main`. GitHub Pages redeploys automatically. Preserve existing URLs when replacing an edition. Add a distinct filename if both editions need to remain available.
 
 ## DNS
 
