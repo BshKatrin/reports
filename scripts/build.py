@@ -68,6 +68,7 @@ def main():
   <title>Reports | Kat</title>
   <meta name="description" content="Research reports and presentations by Ekaterina Bogush and collaborators, covering machine learning, NLP and data science.">
   <link rel="canonical" href="https://reports.ekat.world/">
+  <link rel="icon" type="image/svg+xml" href="assets/meridian.svg">
   <script>
     // Apply a saved preference before the first paint.
     try {
@@ -86,7 +87,7 @@ def main():
   </svg>
   <div class="page">
     <header>
-      <a class="brand" href="https://ekat.world/">ekat<span>.world</span></a>
+      <a class="brand" href="https://ekat.world/"><img src="assets/meridian.svg" width="26" height="26" alt="">ekat<span>.world</span></a>
       <a href="https://github.com/BshKatrin">GitHub</a>
       <button type="button" id="theme" hidden>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

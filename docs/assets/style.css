@@ -29,7 +29,8 @@ a:hover { text-decoration: underline; }
 .skip:focus { top: 12px; }
 .page { width: min(944px, 87%); margin: 0 auto; padding: 28px 0 52px; }
 header { display: flex; gap: 12px; align-items: center; font-size: .875rem; }
-.brand { margin-right: auto; color: var(--accent); font-size: 1.25rem; letter-spacing: -.06em; font-weight: 760; }
+.brand { display: inline-flex; align-items: center; margin-right: auto; color: var(--accent); font-size: 1.25rem; letter-spacing: -.06em; font-weight: 760; }
+.brand img { margin-right: 7px; }
 .brand span { font-weight: 450; }
 #theme {
   margin: -7px -11px -7px 0;
