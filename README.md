@@ -6,7 +6,7 @@ The library is published at **https://reports.ekat.world/** using GitHub Pages.
 
 Project sources remain in their original repositories. The hosted PDFs are exact copies of supplied or archived documents; `reports.json` records provenance, file sizes, page counts and SHA-256 checksums. Coauthors are credited on the index and inside each document. No new document license is implied by publication here.
 
-The index groups projects by year, with undated work under “Earlier.” Select a title to see the summary, authors and source. Report and Slides links open the PDFs directly. The color scheme follows the device setting.
+The index groups projects by year, with undated work under “Earlier.” Select a title to see the summary, authors and source. Report and Slides links open the PDFs directly. The color scheme follows the device setting until you use the sun or moon button beside GitHub. The browser remembers your choice.
 
 ## Publishing
 

@@ -68,6 +68,13 @@ def main():
   <title>Reports | Kat</title>
   <meta name="description" content="Research reports and presentations by Ekaterina Bogush and collaborators, covering machine learning, NLP and data science.">
   <link rel="canonical" href="https://reports.ekat.world/">
+  <script>
+    // Apply a saved preference before the first paint.
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.style.colorScheme = saved;
+    } catch { /* Storage may be disabled. */ }
+  </script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -78,7 +85,40 @@ def main():
     </symbol>
   </svg>
   <div class="page">
-    <header><a class="brand" href="https://ekat.world/">ekat<span>.world</span></a><a href="https://github.com/BshKatrin">GitHub</a></header>
+    <header>
+      <a class="brand" href="https://ekat.world/">ekat<span>.world</span></a>
+      <a href="https://github.com/BshKatrin">GitHub</a>
+      <button type="button" id="theme" hidden>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14.5A9 9 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          </g>
+        </svg>
+      </button>
+    </header>
+    <script>
+      const button = document.getElementById("theme");
+      const systemDark = matchMedia("(prefers-color-scheme: dark)");
+      const root = document.documentElement;
+      function updateButton() {
+        const current = root.style.colorScheme || (systemDark.matches ? "dark" : "light");
+        button.dataset.next = current === "dark" ? "light" : "dark";
+        button.title = "Switch to " + button.dataset.next + " mode";
+        button.setAttribute("aria-label", button.title);
+      }
+      button.addEventListener("click", () => {
+        root.style.colorScheme = button.dataset.next;
+        try {
+          localStorage.setItem("theme", root.style.colorScheme);
+        } catch { /* The switch still works for this page. */ }
+        updateButton();
+      });
+      systemDark.addEventListener("change", updateButton);
+      updateButton();
+      button.hidden = false;
+    </script>
     <main id="reports">
       <div class="intro"><h1>Reports &amp; presentations</h1><p>Research by Ekaterina Bogush and collaborators.</p></div>
 SECTIONS
