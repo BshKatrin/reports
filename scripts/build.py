@@ -23,32 +23,41 @@ def main():
             raise ValueError(f"Not a PDF: {relative}")
         if len(data) != report["bytes"] or hashlib.sha256(data).hexdigest() != report["sha256"]:
             raise ValueError(f"PDF differs from its recorded source copy: {relative}")
-        groups.setdefault(report["category"], {}).setdefault(report["title"], []).append(report)
+        groups.setdefault(report["year"], {}).setdefault(report["title"], []).append(report)
 
     sections = []
-    for category, projects in groups.items():
-        cards = []
-        for title, documents in projects.items():
+    for year in sorted(groups, reverse=True):
+        rows = []
+        for title, documents in groups[year].items():
             first = documents[0]
             links = []
             for document in documents:
-                label = "Slides" if "slides" in document["kind"].lower() or "presentation" in document["kind"].lower() else "Report"
+                kind = document["kind"].lower()
+                label = "Slides" if "slides" in kind or "presentation" in kind else "Report"
+                detail = f'{document["pages"]} pages, {document["bytes"] / 1_000_000:.2f} MB'
                 links.append(
-                    f'<li><a class="pdf" href="{escape(document["path"])}" '
-                    f'aria-label="Read {escape(title)} {label.lower()} (PDF)">{label} <span>PDF</span></a>'
-                    f'<span class="file-detail">{document["pages"]} pages / {document["bytes"] / 1_000_000:.2f} MB</span></li>'
+                    f'<a href="{escape(document["path"])}" title="PDF, {detail}" '
+                    f'aria-label="Read {escape(title)} {label.lower()} (PDF, {detail})">'
+                    f'<svg aria-hidden="true"><use href="#file"/></svg>{label}</a>'
                 )
             repository = first["source_repository"]
             source_label = "Source (private repository)" if first.get("source_private", first["id"] == "wine") else "Source repository"
-            year = f'<span>{escape(first["year"])}</span>' if first["year"] else ""
-            cards.append(
-                f'<article><div class="project-meta">{year}<span>{escape(first["kind"].replace(" slides", "").replace(" report", ""))}</span></div>'
-                f'<h3>{escape(title)}</h3><p>{escape(first["description"])}</p>'
-                f'<p class="authors">{escape(first["authors"])}</p>'
-                f'<ul class="documents">{"".join(links)}</ul>'
-                f'<a class="source" href="https://github.com/{escape(repository)}">{source_label}</a></article>'
-            )
-        sections.append(f'<section aria-label="{escape(category)}"><h2>{escape(category)}</h2><div class="projects">{"".join(cards)}</div></section>')
+            rows.append(f'''          <article>
+            <details>
+              <summary><span>{escape(title)}</span></summary>
+              <div class="extra">
+                <p>{escape(first["description"])}</p>
+                <p>{escape(first["authors"])}</p>
+                <a href="https://github.com/{escape(repository)}">{source_label}</a>
+              </div>
+            </details>
+            <div class="documents">{"".join(links)}</div>
+          </article>''')
+        heading = escape(year) or "Earlier"
+        sections.append(
+            f'      <section aria-label="{heading}">\n        <h2>{heading}</h2>\n'
+            '        <div class="projects">\n' + "\n".join(rows) + '\n        </div>\n      </section>'
+        )
 
     html = '''<!doctype html>
 <html lang="en">
@@ -63,13 +72,17 @@ def main():
 </head>
 <body>
   <a class="skip" href="#reports">Skip to reports</a>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="file" viewBox="0 0 18 20">
+      <path d="M3 1.5h7l5 5v12H3zM10 1.5v5h5M6 10h6M6 13h5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
   <div class="page">
-    <header><a class="brand" href="./">ekat.world <span>/ reports</span></a><a href="https://github.com/BshKatrin">GitHub profile</a></header>
+    <header><a class="brand" href="https://ekat.world/">ekat<span>.world</span></a><a href="https://github.com/BshKatrin">GitHub</a></header>
     <main id="reports">
-      <div class="intro"><h1>Reports &amp; presentations</h1><p>Research and university projects by Ekaterina Bogush and collaborators.</p></div>
-      SECTIONS
+      <div class="intro"><h1>Reports &amp; presentations</h1><p>Research by Ekaterina Bogush and collaborators.</p></div>
+SECTIONS
     </main>
-    <footer>PDFs open directly in your browser. Project sources remain in their original repositories.</footer>
   </div>
 </body>
 </html>
